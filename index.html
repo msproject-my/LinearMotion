@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Motion & Kinematic Equations - DBS10012 Engineering Science</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .math-font { font-family: 'JetBrains Mono', monospace; }
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification Box -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform transition-all duration-300 translate-y-20 opacity-0 pointer-events-none">
+        <div id="toast-content" class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg flex items-center gap-3 text-sm font-medium border border-slate-700">
+            <i id="toast-icon" class="fa-solid fa-circle-info text-blue-400"></i>
+            <span id="toast-msg">Notifikasi</span>
+        </div>
+    </div>
+
+    <!-- Header / Banner -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-indigo-900 text-white shadow-md">
+        <div class="max-w-6xl mx-auto px-4 py-5 sm:py-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 bg-blue-700/60 border border-blue-500/40 px-3 py-1 rounded-full text-xs font-semibold tracking-wide uppercase mb-2">
+                    <i class="fa-solid fa-graduation-cap"></i> DBS10012: Engineering Science (Politeknik)
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Chapter 2: Linear Motion</h1>
+                <p class="text-blue-200 text-sm mt-1">Alat Bantu Pengiraan Asas, Persamaan Kinematik &amp; Graf Halaju-Masa (<span class="math-font">v - t</span>)</p>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <button onclick="toggleFormulaSheet()" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-4 py-2.5 rounded-xl text-sm font-medium transition flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable"></i>
+                    <span>Rujukan Rumus</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-6xl mx-auto px-4">
+            <nav class="flex space-x-2 overflow-x-auto pb-0" aria-label="Tabs">
+                <button onclick="switchTab('basic')" id="tab-basic" class="tab-btn bg-slate-50 text-blue-900 font-bold px-5 py-3 rounded-t-xl text-sm flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-gauge-high text-blue-600"></i>
+                    <span>1. Basic Calculation</span>
+                </button>
+                <button onclick="switchTab('kinematic')" id="tab-kinematic" class="tab-btn bg-blue-950/50 text-blue-100 hover:bg-blue-800/60 font-medium px-5 py-3 rounded-t-xl text-sm flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-calculator text-amber-400"></i>
+                    <span>2. Kinematic Equations</span>
+                </button>
+                <button onclick="switchTab('graph')" id="tab-graph" class="tab-btn bg-blue-950/50 text-blue-100 hover:bg-blue-800/60 font-medium px-5 py-3 rounded-t-xl text-sm flex items-center gap-2 transition whitespace-nowrap">
+                    <i class="fa-solid fa-chart-area text-emerald-400"></i>
+                    <span>3. Velocity-Time Graph (Area Under Graph)</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Collapsible Formula Quick Sheet -->
+    <div id="formula-sheet" class="hidden bg-indigo-950 text-white border-b border-indigo-800">
+        <div class="max-w-6xl mx-auto px-4 py-5">
+            <div class="flex items-center justify-between mb-3">
+                <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">Senarai Rumus Utama (Halaman 48 – 64 Modul)</h2>
+                <button onclick="toggleFormulaSheet()" class="text-indigo-300 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i> Tutup</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
+                <div class="bg-indigo-900/60 p-3 rounded-xl border border-indigo-800">
+                    <div class="text-indigo-300 font-semibold mb-1">Asas & Pecutan</div>
+                    <div class="math-font">Speed / Velocity, v = s / t</div>
+                    <div class="math-font mt-1">Acceleration, a = (v - u) / t</div>
+                </div>
+                <div class="bg-indigo-900/60 p-3 rounded-xl border border-indigo-800">
+                    <div class="text-amber-300 font-semibold mb-1">4 Persamaan Kinematik</div>
+                    <div class="math-font">1) v = u + at</div>
+                    <div class="math-font">2) v² = u² + 2as</div>
+                    <div class="math-font">3) s = ut + ½at²</div>
+                    <div class="math-font">4) s = ½(u + v)t</div>
+                </div>
+                <div class="bg-indigo-900/60 p-3 rounded-xl border border-indigo-800">
+                    <div class="text-emerald-300 font-semibold mb-1">Graf Halaju-Masa (v - t)</div>
+                    <div class="math-font">Gradient = Acceleration, a</div>
+                    <div class="math-font mt-1">Area Under Graph = Distance, s</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: BASIC CALCULATION                                  -->
+        <!-- ========================================================= -->
+        <section id="sec-basic" class="tab-section space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- KALKULATOR 1A: SPEED & VELOCITY -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-800">Speed & Velocity</h2>
+                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-blue-700">v = s / t</span> (Halaman 48–52)</p>
+                            </div>
+                            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-lg">SI: ms⁻¹</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Pembolehubah Dicari:</label>
+                            <select id="sv-target" onchange="updateSVInputs()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="v">Cari Speed / Velocity (v)</option>
+                                <option value="s">Cari Distance / Displacement (s)</option>
+                                <option value="t">Cari Time Taken (t)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div id="sv-group-s">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Distance / Displacement (<span class="math-font">s</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="sv-s" placeholder="Contoh: 100" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                    <select id="sv-s-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="m">m</option>
+                                        <option value="km">km</option>
+                                        <option value="cm">cm</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="sv-group-t">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Time Taken (<span class="math-font">t</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="sv-t" placeholder="Contoh: 5" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                    <select id="sv-t-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="s">s</option>
+                                        <option value="min">minit</option>
+                                        <option value="h">jam (hr)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="sv-group-v" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Speed / Velocity (<span class="math-font">v</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="sv-v" placeholder="Contoh: 20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                    <select id="sv-v-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="ms">ms⁻¹</option>
+                                        <option value="kmh">km/h</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <span class="text-xs text-slate-400 block mb-1.5">Contoh Pantas Modul:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="loadBasicPreset('sv1')" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 px-2.5 py-1 rounded-lg transition">Ex 1 (100m, 5s)</button>
+                                <button type="button" onclick="loadBasicPreset('sv2')" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 px-2.5 py-1 rounded-lg transition">Ex 3 (289km, 4h)</button>
+                                <button type="button" onclick="loadBasicPreset('sv3')" class="text-xs bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-600 px-2.5 py-1 rounded-lg transition">Self Eval 4 (467km, 120km/h)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button onclick="calcSpeedVelocity()" class="w-full bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-play"></i> Kira Sekarang
+                        </button>
+                        <div id="sv-result" class="hidden mt-4 p-4 rounded-xl bg-blue-50/70 border border-blue-200 text-sm space-y-1.5"></div>
+                    </div>
+                </div>
+
+                <!-- KALKULATOR 1B: ACCELERATION & DECELERATION -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-800">Acceleration & Deceleration</h2>
+                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-amber-700">a = (v - u) / t</span> (Halaman 53–56)</p>
+                            </div>
+                            <span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">SI: ms⁻²</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="block text-xs font-semibold text-slate-600 mb-1.5">Pilih Pembolehubah Dicari:</label>
+                            <select id="acc-target" onchange="updateAccInputs()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="a">Cari Acceleration / Deceleration (a)</option>
+                                <option value="v">Cari Final Velocity (v)</option>
+                                <option value="u">Cari Initial Velocity (u)</option>
+                                <option value="t">Cari Time Taken (t)</option>
+                            </select>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div id="acc-group-u">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Initial Velocity (<span class="math-font">u</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="acc-u" placeholder="0 jika bermula dari pegun" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm">
+                                    <select id="acc-u-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="ms">ms⁻¹</option>
+                                        <option value="kmh">km/h</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="acc-group-v">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Final Velocity (<span class="math-font">v</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="acc-v" placeholder="0 jika berhenti" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm">
+                                    <select id="acc-v-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="ms">ms⁻¹</option>
+                                        <option value="kmh">km/h</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="acc-group-t">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Time Taken (<span class="math-font">t</span>)</label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="acc-t" placeholder="Contoh: 20" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm">
+                                    <select id="acc-t-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="s">s</option>
+                                        <option value="min">minit</option>
+                                        <option value="h">jam (hr)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div id="acc-group-a" class="hidden">
+                                <label class="block text-xs font-semibold text-slate-600 mb-1">Acceleration (<span class="math-font">a</span>) <span class="text-slate-400 font-normal">(Guna tanda -ve jika deceleration)</span></label>
+                                <div class="flex gap-2">
+                                    <input type="number" step="any" id="acc-a" placeholder="Contoh: 3.5 atau -4.7" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm">
+                                    <select id="acc-a-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium">
+                                        <option value="ms2">ms⁻²</option>
+                                        <option value="kmh2">km/h²</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-slate-100">
+                            <span class="text-xs text-slate-400 block mb-1.5">Contoh Pantas Modul:</span>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="loadBasicPreset('acc1')" class="text-xs bg-slate-100 hover:bg-amber-50 hover:text-amber-800 text-slate-600 px-2.5 py-1 rounded-lg transition">Ex 1a (0→30ms⁻¹, 20s)</button>
+                                <button type="button" onclick="loadBasicPreset('acc2')" class="text-xs bg-slate-100 hover:bg-amber-50 hover:text-amber-800 text-slate-600 px-2.5 py-1 rounded-lg transition">Ex 1b (30→0ms⁻¹, 30s)</button>
+                                <button type="button" onclick="loadBasicPreset('acc3')" class="text-xs bg-slate-100 hover:bg-amber-50 hover:text-amber-800 text-slate-600 px-2.5 py-1 rounded-lg transition">Self Eval 3 (u=15, a=-4.7)</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-5">
+                        <button onclick="calcAcceleration()" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-solid fa-play"></i> Kira Sekarang
+                        </button>
+                        <div id="acc-result" class="hidden mt-4 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-sm space-y-1.5"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: KINEMATIC EQUATIONS (SUVAT SOLVER)                 -->
+        <!-- ========================================================= -->
+        <section id="sec-kinematic" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Panel Input Kinematik (Kiri) -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-blue-600"></i> Masukkan 3 Nilai Diketahui
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">Pilih pembolehubah yang ingin dicari dan isi <strong>3 nilai yang diketahui</strong> (biarkan 2 kotak kosong).</p>
+                    </div>
+
+                    <!-- Pilihan Target Pembolehubah -->
+                    <div class="bg-blue-50/80 p-3.5 rounded-xl border border-blue-200">
+                        <label class="block text-xs font-bold text-blue-950 mb-1.5">
+                            <i class="fa-solid fa-bullseye text-blue-600 mr-1"></i> Apa yang soalan minta cari? (Target):
+                        </label>
+                        <select id="kin-target" class="w-full px-3 py-2 rounded-lg border border-blue-300 bg-white text-sm font-semibold text-blue-900 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="auto">Automatik (Kira kedua-dua pembolehubah kosong)</option>
+                            <option value="v">Final Velocity (v) sahaja — 1 Langkah</option>
+                            <option value="u">Initial Velocity (u) sahaja — 1 Langkah</option>
+                            <option value="a">Acceleration / Deceleration (a) sahaja — 1 Langkah</option>
+                            <option value="t">Time Taken (t) sahaja — 1 Langkah</option>
+                            <option value="s">Displacement / Distance (s) sahaja — 1 Langkah</option>
+                        </select>
+                    </div>
+
+                    <!-- Preset Contoh Soalan Modul -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Pantas dari Modul (Hlm. 57–61):</label>
+                        <select id="kin-preset" onchange="loadKinematicPreset()" class="w-full bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="">-- Pilih Contoh Soalan Modul --</option>
+                            <option value="ex1">Example 1 (Hlm. 57): Cyclist pecut (u=4.1, a=0.65, s=13)</option>
+                            <option value="ex2">Example 2 (Hlm. 58): Kereta perlahan (u=14, v=3, t=9)</option>
+                            <option value="ex3">Example 3 (Hlm. 58): Kereta 120 km/h berhenti (a=-2, v=0)</option>
+                            <option value="ex4">Example 4 (Hlm. 59): Bola jatuh bebas (u=0, s=3, a=9.81)</option>
+                            <option value="se1">Self Evaluation 1 (Hlm. 60): Motosikal berhenti (u=20, v=0, s=50)</option>
+                        </select>
+                    </div>
+
+                    <!-- Borang 5 Pembolehubah SUVAT -->
+                    <div class="space-y-3.5">
+                        <!-- Initial Velocity u -->
+                        <div>
+                            <label class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Initial Velocity (<span class="math-font text-blue-700">u</span>)</span>
+                                <span class="text-slate-400 font-normal">Halaju Awal</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="kin-u" placeholder="Kosongkan jika tidak tahu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                <select id="kin-u-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+                                    <option value="ms">ms⁻¹</option>
+                                    <option value="kmh">km/h</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Final Velocity v -->
+                        <div>
+                            <label class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Final Velocity (<span class="math-font text-blue-700">v</span>)</span>
+                                <span class="text-slate-400 font-normal">Halaju Akhir (0 jika berhenti)</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="kin-v" placeholder="Kosongkan jika tidak tahu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                <select id="kin-v-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+                                    <option value="ms">ms⁻¹</option>
+                                    <option value="kmh">km/h</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Acceleration a -->
+                        <div>
+                            <label class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Acceleration (<span class="math-font text-blue-700">a</span>)</span>
+                                <span class="text-slate-400 font-normal">Pecutan (-ve jika nyahpecutan)</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="kin-a" placeholder="Kosongkan jika tidak tahu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                <select id="kin-a-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+                                    <option value="ms2">ms⁻²</option>
+                                    <option value="kmh2">km/h²</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Time t -->
+                        <div>
+                            <label class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Time Taken (<span class="math-font text-blue-700">t</span>)</span>
+                                <span class="text-slate-400 font-normal">Masa</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="kin-t" placeholder="Kosongkan jika tidak tahu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                <select id="kin-t-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+                                    <option value="s">s</option>
+                                    <option value="min">minit</option>
+                                    <option value="h">jam</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Displacement s -->
+                        <div>
+                            <label class="flex justify-between text-xs font-semibold text-slate-700 mb-1">
+                                <span>Displacement / Distance (<span class="math-font text-blue-700">s</span>)</span>
+                                <span class="text-slate-400 font-normal">Sesaran / Tinggi (h)</span>
+                            </label>
+                            <div class="flex gap-2">
+                                <input type="number" step="any" id="kin-s" placeholder="Kosongkan jika tidak tahu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm">
+                                <select id="kin-s-unit" class="px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-medium text-slate-700">
+                                    <option value="m">m</option>
+                                    <option value="km">km</option>
+                                    <option value="cm">cm</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Butang Tindakan -->
+                    <div class="flex gap-3 pt-2">
+                        <button onclick="solveKinematics()" class="flex-1 bg-blue-700 hover:bg-blue-800 text-white font-semibold py-3 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> Kira Jalan Kerja
+                        </button>
+                        <button onclick="resetKinematics()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold py-3 px-4 rounded-xl transition" title="Set Semula">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Penyelesaian & Pemilihan Rumus (Kanan) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Kad 4 Rumus Kinematik (Highlight mana yang dipilih) -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Pemilihan Persamaan Kinematik (Modul Hlm. 57)</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="formula-cards">
+                            <div id="fcard-1" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                                <div class="flex justify-between items-center">
+                                    <span class="math-font font-bold text-base text-slate-800">v = u + at</span>
+                                    <span class="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded">Tiada s</span>
+                                </div>
+                            </div>
+                            <div id="fcard-2" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                                <div class="flex justify-between items-center">
+                                    <span class="math-font font-bold text-base text-slate-800">v² = u² + 2as</span>
+                                    <span class="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded">Tiada t</span>
+                                </div>
+                            </div>
+                            <div id="fcard-3" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                                <div class="flex justify-between items-center">
+                                    <span class="math-font font-bold text-base text-slate-800">s = ut + ½at²</span>
+                                    <span class="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded">Tiada v</span>
+                                </div>
+                            </div>
+                            <div id="fcard-4" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
+                                <div class="flex justify-between items-center">
+                                    <span class="math-font font-bold text-base text-slate-800">s = ½(u + v)t</span>
+                                    <span class="text-xs bg-slate-200 text-slate-600 px-2 py-0.5 rounded">Tiada a</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Paparan Jalan Kerja Langkah-demi-Langkah -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 min-h-[320px]">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-list-ol text-emerald-600"></i> Penyelesaian Langkah-demi-Langkah
+                            </h3>
+                            <button onclick="copySolution()" id="btn-copy-sol" class="hidden text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Salin Jawapan
+                            </button>
+                        </div>
+
+                        <div id="kin-solution-box" class="text-slate-600 text-sm space-y-4">
+                            <div class="text-center py-12 text-slate-400">
+                                <i class="fa-solid fa-pen-to-square text-4xl mb-3 text-slate-300"></i>
+                                <p>Masukkan mana-mana <strong>3 nilai pembolehubah</strong> di sebelah kiri atau pilih contoh soalan modul untuk melihat jalan kerja lengkap.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: VELOCITY-TIME GRAPH (AREA UNDER GRAPH)             -->
+        <!-- ========================================================= -->
+        <section id="sec-graph" class="tab-section hidden space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Panel Koordinat Graf (Kiri) -->
+                <div class="lg:col-span-5 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
+                    <div class="border-b border-slate-100 pb-4">
+                        <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-emerald-600"></i> Titik Koordinat Graf (<span class="math-font">v - t</span>)
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-1">Masukkan titik masa <span class="math-font">t (s)</span> dan halaju <span class="math-font">v (ms⁻¹)</span> mengikut urutan masa.</p>
+                    </div>
+
+                    <!-- Preset Contoh Graf dari Modul -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Graf dari Modul (Hlm. 64–66):</label>
+                        <select id="graph-preset" onchange="loadGraphPreset()" class="w-full bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="ex2">Example 2 (Hlm. 65): Kereta 30→70→70→0 ms⁻¹</option>
+                            <option value="ex4">Example 4 (Hlm. 66): Kereta A→B→C→D (0→30→55→0)</option>
+                            <option value="ex1">Example 1 (Hlm. 64): Basikal O→A→B→C→D</option>
+                            <option value="neg">Konsep Area P & Q (Hlm. 64): Halaju Positif & Negatif</option>
+                        </select>
+                    </div>
+
+                    <!-- Jadual Input Titik -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs text-slate-500 uppercase">
+                                    <th class="py-2 px-2">Titik</th>
+                                    <th class="py-2 px-2">Time, <span class="math-font">t (s)</span></th>
+                                    <th class="py-2 px-2">Velocity, <span class="math-font">v (ms⁻¹)</span></th>
+                                    <th class="py-2 px-2 text-center">Padam</th>
+                                </tr>
+                            </thead>
+                            <tbody id="graph-points-tbody" class="divide-y divide-slate-100 text-sm">
+                                <!-- Baris dijana oleh JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                        <button onclick="addGraphPoint()" class="flex-1 py-2.5 px-3 rounded-xl border border-dashed border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-emerald-700 transition">
+                            <i class="fa-solid fa-plus mr-1"></i> Tambah Titik
+                        </button>
+                        <button onclick="calculateGraph()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-calculator"></i> Kira Area & Graf
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel Kanvas Graf & Pengiraan Luas (Kanan) -->
+                <div class="lg:col-span-7 space-y-6 flex flex-col">
+                    <!-- Kanvas Graf -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="text-sm font-bold text-slate-800">Visualisasi Graf Velocity-Time (<span class="math-font">v - t</span>)</h3>
+                            <div class="flex items-center gap-3 text-xs">
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-600 inline-block"></span> Area P (+ve)</span>
+                                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-rose-500/30 border border-rose-600 inline-block"></span> Area Q (-ve)</span>
+                            </div>
+                        </div>
+                        <div class="w-full h-64 sm:h-72 relative bg-slate-50 rounded-xl border border-slate-200 p-2">
+                            <canvas id="vt-canvas" class="w-full h-full block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Paparan Jalan Kerja Area Under Graph -->
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex-grow">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-shapes text-emerald-600"></i> Pengiraan Area Under Graph
+                            </h3>
+                            <button onclick="copyTextFrom('graph-solution-content')" id="btn-copy-graph" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Salin
+                            </button>
+                        </div>
+                        <div id="graph-solution-content" class="text-slate-600 text-sm space-y-3">
+                            <!-- Hasil pengiraan dijana JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KALKULATOR TERBUKA CARI PARAMETER GRAF (OPEN REVERSE SOLVER) -->
+            <div class="mt-6 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4 mb-5">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart text-indigo-600"></i> Penyelesai Parameter Graf Terbuka (Open Graph Solver)
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Masukkan nilai yang diketahui pada mana-mana fasa graf dan <strong>biarkan kosong (1 nilai)</strong> pembolehubah yang ingin dicari (halaju <span class="math-font">v</span>, masa <span class="math-font">t</span>, atau pecutan <span class="math-font">a</span>).</p>
+                    </div>
+                    <span class="text-xs font-medium bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full self-start sm:self-center">Terbuka & Fleksibel</span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Kiri: Jadual Fasa Terbuka -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-indigo-50/60 p-3.5 rounded-xl border border-indigo-100">
+                            <div>
+                                <label class="block text-xs font-bold text-indigo-950 mb-1">Total Distance / Area (<span class="math-font">s</span>) [m]</label>
+                                <input type="number" step="any" id="open-g-total-s" placeholder="Kosongkan jika tidak diberi" class="w-full px-3 py-2 rounded-lg border border-indigo-200 bg-white text-xs font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-indigo-950 mb-1">Contoh Soalan Modul:</label>
+                                <select id="open-g-preset" onchange="loadOpenGraphPreset()" class="w-full px-2.5 py-2 rounded-lg border border-indigo-200 bg-white text-xs text-slate-700">
+                                    <option value="">-- Muat Contoh --</option>
+                                    <option value="se1">Self Eval 1 (Hlm. 67): Cari v pada t=5s (a=2.7)</option>
+                                    <option value="se2">Self Eval 2 (Hlm. 67): Cari t (u=22, v=10, s=100)</option>
+                                    <option value="ex22_7">Exercise 2.2 No.7 (Hlm. 75): Cari v malar (s=3625)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                        <th class="py-2 px-2.5">Fasa</th>
+                                        <th class="py-2 px-2">Halaju Awal <span class="math-font">u</span> (ms⁻¹)</th>
+                                        <th class="py-2 px-2">Halaju Akhir <span class="math-font">v</span> (ms⁻¹)</th>
+                                        <th class="py-2 px-2">Tempoh <span class="math-font">Δt</span> (s)</th>
+                                        <th class="py-2 px-2">Pecutan <span class="math-font">a</span> (ms⁻²)</th>
+                                        <th class="py-2 px-2 text-center">Padam</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="open-g-tbody" class="divide-y divide-slate-100">
+                                    <!-- Dijana oleh JS -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="addOpenGraphSeg()" class="py-2 px-3 rounded-xl border border-dashed border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-indigo-700 transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Tambah Fasa
+                            </button>
+                            <button type="button" onclick="resetOpenGraph()" class="py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600 transition">
+                                <i class="fa-solid fa-rotate-left mr-1"></i> Kosongkan
+                            </button>
+                            <button type="button" onclick="solveOpenGraph()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs">
+                                <i class="fa-solid fa-calculator"></i> Kira Parameter Hilang
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Kanan: Jalan Kerja Parameter Graf -->
+                    <div class="lg:col-span-6 bg-indigo-50/40 p-5 rounded-xl border border-indigo-100 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-indigo-900">Penyelesaian Langkah-demi-Langkah</span>
+                                <button type="button" onclick="copyTextFrom('gparam-result')" class="text-xs bg-white hover:bg-slate-100 text-slate-700 px-2.5 py-1 rounded border border-slate-200 transition">
+                                    <i class="fa-regular fa-copy mr-1"></i> Salin
+                                </button>
+                            </div>
+                            <div id="gparam-result" class="text-sm text-slate-700 space-y-2.5">
+                                <div class="text-center py-8 text-slate-400 text-xs">
+                                    Isi nilai yang diketahui pada jadual fasa dan biarkan <strong>1 kotak kosong</strong> (cth: kosongkan <span class="math-font">v</span> atau <span class="math-font">Δt</span>) untuk dikira.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+        Sumber Rujukan: Modul <span class="font-semibold text-slate-700">DBS10012 Engineering Science</span> (Politeknik Malaysia Port Dickson) • Bab 2: Linear Motion
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT LOGIC                                          -->
+    <!-- ========================================================= -->
+    <script>
+        // --- 1. UTILITI & NOTIFIKASI ---
+        function showToast(msg, isError = false) {
+            const box = document.getElementById('toast-box');
+            const icon = document.getElementById('toast-icon');
+            const text = document.getElementById('toast-msg');
+            text.textContent = msg;
+            icon.className = isError ? 'fa-solid fa-triangle-exclamation text-rose-400' : 'fa-solid fa-circle-check text-emerald-400';
+            box.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                box.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        function fmt(num) {
+            if (isNaN(num) || !isFinite(num)) return '-';
+            return parseFloat(num.toFixed(3));
+        }
+
+        function toggleFormulaSheet() {
+            document.getElementById('formula-sheet').classList.toggle('hidden');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-50', 'text-blue-900', 'font-bold');
+                btn.classList.add('bg-blue-950/50', 'text-blue-100', 'font-medium');
+            });
+
+            document.getElementById('sec-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.remove('bg-blue-950/50', 'text-blue-100', 'font-medium');
+            activeBtn.classList.add('bg-slate-50', 'text-blue-900', 'font-bold');
+
+            if (tabName === 'graph') {
+                setTimeout(drawVTCanvas, 50);
+            }
+        }
+
+        function copyTextFrom(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast('Jalan kerja telah disalin!');
+        }
+
+        // --- 2. PENUKAR UNIT KE SI ---
+        function toSI_s(val, unit) {
+            if (unit === 'km') return { val: val * 1000, note: `${val} km × 1000 = ${fmt(val * 1000)} m` };
+            if (unit === 'cm') return { val: val / 100, note: `${val} cm ÷ 100 = ${fmt(val / 100)} m` };
+            return { val: val, note: null };
+        }
+        function toSI_t(val, unit) {
+            if (unit === 'min') return { val: val * 60, note: `${val} min × 60 = ${fmt(val * 60)} s` };
+            if (unit === 'h') return { val: val * 3600, note: `${val} jam × 3600 = ${fmt(val * 3600)} s` };
+            return { val: val, note: null };
+        }
+        function toSI_v(val, unit) {
+            if (unit === 'kmh') return { val: val * 1000 / 3600, note: `${val} km/h × (1000/3600) = ${fmt(val * 1000 / 3600)} ms⁻¹` };
+            return { val: val, note: null };
+        }
+        function toSI_a(val, unit) {
+            if (unit === 'kmh2') return { val: (val * 1000) / (3600 * 3600), note: `${val} km/h² × (1000 / 3600²) = ${fmt((val * 1000) / (3600 * 3600))} ms⁻²` };
+            return { val: val, note: null };
+        }
+
+        // --- 3. TAB 1: BASIC CALCULATION ---
+        function updateSVInputs() {
+            const target = document.getElementById('sv-target').value;
+            document.getElementById('sv-group-s').classList.toggle('hidden', target === 's');
+            document.getElementById('sv-group-t').classList.toggle('hidden', target === 't');
+            document.getElementById('sv-group-v').classList.toggle('hidden', target === 'v');
+            document.getElementById('sv-result').classList.add('hidden');
+        }
+
+        function calcSpeedVelocity() {
+            const target = document.getElementById('sv-target').value;
+            const resBox = document.getElementById('sv-result');
+            let notes = [], html = '';
+
+            if (target === 'v') {
+                const rawS = parseFloat(document.getElementById('sv-s').value);
+                const rawT = parseFloat(document.getElementById('sv-t').value);
+                if (isNaN(rawS) || isNaN(rawT) || rawT === 0) { showToast('Sila masukkan nilai s dan t (t ≠ 0).', true); return; }
+                const sObj = toSI_s(rawS, document.getElementById('sv-s-unit').value);
+                const tObj = toSI_t(rawT, document.getElementById('sv-t-unit').value);
+                if (sObj.note) notes.push(sObj.note);
+                if (tObj.note) notes.push(tObj.note);
+                const v = sObj.val / tObj.val;
+
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">v = s / t = ${fmt(sObj.val)} / ${fmt(tObj.val)}</div>
+                    <div class="text-base font-extrabold text-blue-800">v = ${fmt(v)} ms⁻¹</div>
+                `;
+            } else if (target === 's') {
+                const rawV = parseFloat(document.getElementById('sv-v').value);
+                const rawT = parseFloat(document.getElementById('sv-t').value);
+                if (isNaN(rawV) || isNaN(rawT)) { showToast('Sila masukkan nilai v dan t.', true); return; }
+                const vObj = toSI_v(rawV, document.getElementById('sv-v-unit').value);
+                const tObj = toSI_t(rawT, document.getElementById('sv-t-unit').value);
+                if (vObj.note) notes.push(vObj.note);
+                if (tObj.note) notes.push(tObj.note);
+                const s = vObj.val * tObj.val;
+
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">s = v × t = ${fmt(vObj.val)} × ${fmt(tObj.val)}</div>
+                    <div class="text-base font-extrabold text-blue-800">s = ${fmt(s)} m <span class="text-xs font-normal text-slate-500">(${fmt(s / 1000)} km)</span></div>
+                `;
+            } else {
+                const rawS = parseFloat(document.getElementById('sv-s').value);
+                const rawV = parseFloat(document.getElementById('sv-v').value);
+                if (isNaN(rawS) || isNaN(rawV) || rawV === 0) { showToast('Sila masukkan nilai s dan v (v ≠ 0).', true); return; }
+                const sObj = toSI_s(rawS, document.getElementById('sv-s-unit').value);
+                const vObj = toSI_v(rawV, document.getElementById('sv-v-unit').value);
+                if (sObj.note) notes.push(sObj.note);
+                if (vObj.note) notes.push(vObj.note);
+                const t = sObj.val / vObj.val;
+
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">t = s / v = ${fmt(sObj.val)} / ${fmt(vObj.val)}</div>
+                    <div class="text-base font-extrabold text-blue-800">t = ${fmt(t)} s</div>
+                `;
+            }
+
+            resBox.innerHTML = html;
+            resBox.classList.remove('hidden');
+        }
+
+        function updateAccInputs() {
+            const target = document.getElementById('acc-target').value;
+            document.getElementById('acc-group-u').classList.toggle('hidden', target === 'u');
+            document.getElementById('acc-group-v').classList.toggle('hidden', target === 'v');
+            document.getElementById('acc-group-t').classList.toggle('hidden', target === 't');
+            document.getElementById('acc-group-a').classList.toggle('hidden', target === 'a');
+            document.getElementById('acc-result').classList.add('hidden');
+        }
+
+        function calcAcceleration() {
+            const target = document.getElementById('acc-target').value;
+            const resBox = document.getElementById('acc-result');
+            let notes = [], html = '';
+
+            const getU = () => { const o = toSI_v(parseFloat(document.getElementById('acc-u').value), document.getElementById('acc-u-unit').value); if (o.note) notes.push(o.note); return o.val; };
+            const getV = () => { const o = toSI_v(parseFloat(document.getElementById('acc-v').value), document.getElementById('acc-v-unit').value); if (o.note) notes.push(o.note); return o.val; };
+            const getT = () => { const o = toSI_t(parseFloat(document.getElementById('acc-t').value), document.getElementById('acc-t-unit').value); if (o.note) notes.push(o.note); return o.val; };
+            const getA = () => { const o = toSI_a(parseFloat(document.getElementById('acc-a').value), document.getElementById('acc-a-unit').value); if (o.note) notes.push(o.note); return o.val; };
+
+            if (target === 'a') {
+                const u = getU(), v = getV(), t = getT();
+                if (isNaN(u) || isNaN(v) || isNaN(t) || t === 0) { showToast('Sila lengkapkan u, v, dan t (t ≠ 0).', true); return; }
+                const a = (v - u) / t;
+                const status = a > 0 ? '<span class="text-emerald-700 font-semibold">(Acceleration / Pecutan)</span>' : (a < 0 ? '<span class="text-rose-700 font-semibold">(Deceleration / Nyahpecutan)</span>' : '<span class="text-slate-600">(Uniform Velocity)</span>');
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">a = (v - u) / t = (${fmt(v)} - ${fmt(u)}) / ${fmt(t)}</div>
+                    <div class="text-base font-extrabold text-amber-900">a = ${fmt(a)} ms⁻² ${status}</div>
+                `;
+            } else if (target === 'v') {
+                const u = getU(), a = getA(), t = getT();
+                if (isNaN(u) || isNaN(a) || isNaN(t)) { showToast('Sila lengkapkan u, a, dan t.', true); return; }
+                const v = u + (a * t);
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">v = u + at = ${fmt(u)} + (${fmt(a)})(${fmt(t)})</div>
+                    <div class="text-base font-extrabold text-amber-900">v = ${fmt(v)} ms⁻¹</div>
+                `;
+            } else if (target === 'u') {
+                const v = getV(), a = getA(), t = getT();
+                if (isNaN(v) || isNaN(a) || isNaN(t)) { showToast('Sila lengkapkan v, a, dan t.', true); return; }
+                const u = v - (a * t);
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">u = v - at = ${fmt(v)} - (${fmt(a)})(${fmt(t)})</div>
+                    <div class="text-base font-extrabold text-amber-900">u = ${fmt(u)} ms⁻¹</div>
+                `;
+            } else {
+                const u = getU(), v = getV(), a = getA();
+                if (isNaN(u) || isNaN(v) || isNaN(a) || a === 0) { showToast('Sila lengkapkan u, v, dan a (a ≠ 0).', true); return; }
+                const t = (v - u) / a;
+                html = `
+                    ${notes.length ? `<div class="text-xs text-slate-500"><strong>Penukaran SI:</strong> ${notes.join(' | ')}</div>` : ''}
+                    <div class="math-font text-xs text-slate-700">t = (v - u) / a = (${fmt(v)} - ${fmt(u)}) / ${fmt(a)}</div>
+                    <div class="text-base font-extrabold text-amber-900">t = ${fmt(t)} s</div>
+                `;
+            }
+
+            resBox.innerHTML = html;
+            resBox.classList.remove('hidden');
+        }
+
+        function loadBasicPreset(code) {
+            if (code === 'sv1') {
+                document.getElementById('sv-target').value = 'v'; updateSVInputs();
+                document.getElementById('sv-s').value = 100; document.getElementById('sv-s-unit').value = 'm';
+                document.getElementById('sv-t').value = 5; document.getElementById('sv-t-unit').value = 's';
+                calcSpeedVelocity();
+            } else if (code === 'sv2') {
+                document.getElementById('sv-target').value = 'v'; updateSVInputs();
+                document.getElementById('sv-s').value = 289; document.getElementById('sv-s-unit').value = 'km';
+                document.getElementById('sv-t').value = 4; document.getElementById('sv-t-unit').value = 'h';
+                calcSpeedVelocity();
+            } else if (code === 'sv3') {
+                document.getElementById('sv-target').value = 't'; updateSVInputs();
+                document.getElementById('sv-s').value = 467; document.getElementById('sv-s-unit').value = 'km';
+                document.getElementById('sv-v').value = 120; document.getElementById('sv-v-unit').value = 'kmh';
+                calcSpeedVelocity();
+            } else if (code === 'acc1') {
+                document.getElementById('acc-target').value = 'a'; updateAccInputs();
+                document.getElementById('acc-u').value = 0; document.getElementById('acc-u-unit').value = 'ms';
+                document.getElementById('acc-v').value = 30; document.getElementById('acc-v-unit').value = 'ms';
+                document.getElementById('acc-t').value = 20; document.getElementById('acc-t-unit').value = 's';
+                calcAcceleration();
+            } else if (code === 'acc2') {
+                document.getElementById('acc-target').value = 'a'; updateAccInputs();
+                document.getElementById('acc-u').value = 30; document.getElementById('acc-u-unit').value = 'ms';
+                document.getElementById('acc-v').value = 0; document.getElementById('acc-v-unit').value = 'ms';
+                document.getElementById('acc-t').value = 30; document.getElementById('acc-t-unit').value = 's';
+                calcAcceleration();
+            } else if (code === 'acc3') {
+                document.getElementById('acc-target').value = 't'; updateAccInputs();
+                document.getElementById('acc-u').value = 15; document.getElementById('acc-u-unit').value = 'ms';
+                document.getElementById('acc-v').value = 0; document.getElementById('acc-v-unit').value = 'ms';
+                document.getElementById('acc-a').value = -4.7; document.getElementById('acc-a-unit').value = 'ms2';
+                calcAcceleration();
+            }
+        }
+
+        // --- 4. TAB 2: KINEMATIC EQUATIONS SOLVER ---
+        function resetFormulaCards() {
+            for (let i = 1; i <= 4; i++) {
+                const card = document.getElementById('fcard-' + i);
+                card.className = 'p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all';
+            }
+        }
+
+        function highlightFormulaCard(num) {
+            const card = document.getElementById('fcard-' + num);
+            if (card) {
+                card.className = 'p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/70 shadow-sm transition-all';
+            }
+        }
+
+        function resetKinematics() {
+            ['u', 'v', 'a', 't', 's'].forEach(k => document.getElementById('kin-' + k).value = '');
+            document.getElementById('kin-u-unit').value = 'ms';
+            document.getElementById('kin-v-unit').value = 'ms';
+            document.getElementById('kin-a-unit').value = 'ms2';
+            document.getElementById('kin-t-unit').value = 's';
+            document.getElementById('kin-s-unit').value = 'm';
+            document.getElementById('kin-target').value = 'auto';
+            document.getElementById('kin-preset').value = '';
+            resetFormulaCards();
+            document.getElementById('btn-copy-sol').classList.add('hidden');
+            document.getElementById('kin-solution-box').innerHTML = `
+                <div class="text-center py-12 text-slate-400">
+                    <i class="fa-solid fa-pen-to-square text-4xl mb-3 text-slate-300"></i>
+                    <p>Masukkan mana-mana <strong>3 nilai pembolehubah</strong> di sebelah kiri atau pilih contoh soalan modul untuk melihat jalan kerja lengkap.</p>
+                </div>`;
+        }
+
+        function loadKinematicPreset() {
+            const val = document.getElementById('kin-preset').value;
+            ['u', 'v', 'a', 't', 's'].forEach(k => document.getElementById('kin-' + k).value = '');
+            document.getElementById('kin-u-unit').value = 'ms';
+            document.getElementById('kin-v-unit').value = 'ms';
+            document.getElementById('kin-a-unit').value = 'ms2';
+            document.getElementById('kin-t-unit').value = 's';
+            document.getElementById('kin-s-unit').value = 'm';
+
+            if (val === 'ex1') {
+                document.getElementById('kin-target').value = 'v';
+                document.getElementById('kin-u').value = 4.1;
+                document.getElementById('kin-a').value = 0.65;
+                document.getElementById('kin-s').value = 13;
+            } else if (val === 'ex2') {
+                document.getElementById('kin-target').value = 'auto';
+                document.getElementById('kin-u').value = 14;
+                document.getElementById('kin-v').value = 3;
+                document.getElementById('kin-t').value = 9;
+            } else if (val === 'ex3') {
+                document.getElementById('kin-target').value = 'auto';
+                document.getElementById('kin-u').value = 120;
+                document.getElementById('kin-u-unit').value = 'kmh';
+                document.getElementById('kin-v').value = 0;
+                document.getElementById('kin-a').value = -2;
+            } else if (val === 'ex4') {
+                document.getElementById('kin-target').value = 'auto';
+                document.getElementById('kin-u').value = 0;
+                document.getElementById('kin-a').value = 9.81;
+                document.getElementById('kin-s').value = 3;
+            } else if (val === 'se1') {
+                document.getElementById('kin-target').value = 'auto';
+                document.getElementById('kin-u').value = 20;
+                document.getElementById('kin-v').value = 0;
+                document.getElementById('kin-s').value = 50;
+            }
+            if (val) solveKinematics();
+        }
+
+        function solveKinematics() {
+            resetFormulaCards();
+            const rawU = document.getElementById('kin-u').value;
+            const rawV = document.getElementById('kin-v').value;
+            const rawA = document.getElementById('kin-a').value;
+            const rawT = document.getElementById('kin-t').value;
+            const rawS = document.getElementById('kin-s').value;
+            const targetVar = document.getElementById('kin-target').value;
+
+            let known = {};
+            let conversionNotes = [];
+
+            if (rawU !== '') {
+                const c = toSI_v(parseFloat(rawU), document.getElementById('kin-u-unit').value);
+                known.u = c.val; if (c.note) conversionNotes.push(`u: ${c.note}`);
+            }
+            if (rawV !== '') {
+                const c = toSI_v(parseFloat(rawV), document.getElementById('kin-v-unit').value);
+                known.v = c.val; if (c.note) conversionNotes.push(`v: ${c.note}`);
+            }
+            if (rawA !== '') {
+                const c = toSI_a(parseFloat(rawA), document.getElementById('kin-a-unit').value);
+                known.a = c.val; if (c.note) conversionNotes.push(`a: ${c.note}`);
+            }
+            if (rawT !== '') {
+                const c = toSI_t(parseFloat(rawT), document.getElementById('kin-t-unit').value);
+                known.t = c.val; if (c.note) conversionNotes.push(`t: ${c.note}`);
+            }
+            if (rawS !== '') {
+                const c = toSI_s(parseFloat(rawS), document.getElementById('kin-s-unit').value);
+                known.s = c.val; if (c.note) conversionNotes.push(`s: ${c.note}`);
+            }
+
+            const keys = Object.keys(known);
+            if (keys.length !== 3) {
+                showToast(`Sila masukkan tepat 3 nilai sahaja (Anda masukkan ${keys.length} nilai).`, true);
+                return;
+            }
+
+            if (targetVar !== 'auto' && known[targetVar] !== undefined) {
+                showToast(`Nilai (${targetVar}) sudah dimasukkan! Kosongkan kotak (${targetVar}) atau tukar pilihan Target.`, true);
+                return;
+            }
+
+            let steps = [];
+            let u = known.u, v = known.v, a = known.a, t = known.t, s = known.s;
+
+            const addStep = (varKey, title, formula, sub, ans) => {
+                if (targetVar === 'auto' || targetVar === varKey) {
+                    steps.push({ title, formula, sub, ans });
+                }
+            };
+
+            // 10 Kes Kombinasi 3 Pembolehubah Diketahui
+            if (u !== undefined && a !== undefined && t !== undefined) {
+                v = u + a * t;
+                s = u * t + 0.5 * a * t * t;
+                if (targetVar === 'auto' || targetVar === 'v') highlightFormulaCard(1);
+                if (targetVar === 'auto' || targetVar === 's') highlightFormulaCard(3);
+                addStep('v', 'Mencari Final Velocity (v)', 'v = u + at', `v = ${fmt(u)} + (${fmt(a)})(${fmt(t)})`, `v = ${fmt(v)} ms⁻¹`);
+                addStep('s', 'Mencari Displacement (s)', 's = ut + ½at²', `s = (${fmt(u)})(${fmt(t)}) + ½(${fmt(a)})(${fmt(t)})²`, `s = ${fmt(s)} m`);
+            }
+            else if (u !== undefined && v !== undefined && t !== undefined) {
+                if (t === 0) { showToast('Masa (t) tidak boleh sifar!', true); return; }
+                a = (v - u) / t;
+                s = 0.5 * (u + v) * t;
+                if (targetVar === 'auto' || targetVar === 'a') highlightFormulaCard(1);
+                if (targetVar === 'auto' || targetVar === 's') highlightFormulaCard(4);
+                addStep('a', 'Mencari Acceleration (a)', 'a = (v - u) / t', `a = (${fmt(v)} - ${fmt(u)}) / ${fmt(t)}`, `a = ${fmt(a)} ms⁻²`);
+                addStep('s', 'Mencari Displacement (s)', 's = ½(u + v)t', `s = ½(${fmt(u)} + ${fmt(v)})(${fmt(t)})`, `s = ${fmt(s)} m`);
+            }
+            else if (u !== undefined && a !== undefined && s !== undefined) {
+                const v2 = u * u + 2 * a * s;
+                if (v2 < 0) { showToast('Ralat Matematik: v² negatif. Sila semak tanda (-ve) pada pecutan/sesaran.', true); return; }
+                v = Math.sqrt(v2);
+                t = a !== 0 ? (v - u) / a : (u !== 0 ? s / u : 0);
+                if (targetVar === 'auto' || targetVar === 'v') highlightFormulaCard(2);
+                if (targetVar === 'auto' || targetVar === 't') highlightFormulaCard(1);
+                addStep('v', 'Mencari Final Velocity (v)', 'v² = u² + 2as', `v² = (${fmt(u)})² + 2(${fmt(a)})(${fmt(s)}) = ${fmt(v2)}\nv = √${fmt(v2)}`, `v = ${fmt(v)} ms⁻¹`);
+                addStep('t', 'Mencari Time Taken (t)', 'v = u + at  ⇒  t = (v - u) / a', `t = (${fmt(v)} - ${fmt(u)}) / ${fmt(a)}`, `t = ${fmt(t)} s`);
+            }
+            else if (u !== undefined && v !== undefined && a !== undefined) {
+                if (a === 0) { showToast('Pecutan (a) tidak boleh sifar jika t dan s kedua-duanya kosong!', true); return; }
+                t = (v - u) / a;
+                s = (v * v - u * u) / (2 * a);
+                if (targetVar === 'auto' || targetVar === 't') highlightFormulaCard(1);
+                if (targetVar === 'auto' || targetVar === 's') highlightFormulaCard(2);
+                addStep('t', 'Mencari Time Taken (t)', 'v = u + at  ⇒  t = (v - u) / a', `t = (${fmt(v)} - ${fmt(u)}) / ${fmt(a)}`, `t = ${fmt(t)} s`);
+                addStep('s', 'Mencari Displacement (s)', 'v² = u² + 2as  ⇒  s = (v² - u²) / 2a', `s = ((${fmt(v)})² - (${fmt(u)})²) / 2(${fmt(a)})`, `s = ${fmt(s)} m`);
+            }
+            else if (u !== undefined && v !== undefined && s !== undefined) {
+                if (u + v === 0) { showToast('Jumlah halaju (u + v) tidak boleh sifar!', true); return; }
+                t = (2 * s) / (u + v);
+                a = (v * v - u * u) / (2 * s);
+                if (targetVar === 'auto' || targetVar === 't') highlightFormulaCard(4);
+                if (targetVar === 'auto' || targetVar === 'a') highlightFormulaCard(2);
+                addStep('t', 'Mencari Time Taken (t)', 's = ½(u + v)t  ⇒  t = 2s / (u + v)', `t = 2(${fmt(s)}) / (${fmt(u)} + ${fmt(v)})`, `t = ${fmt(t)} s`);
+                addStep('a', 'Mencari Acceleration (a)', 'v² = u² + 2as  ⇒  a = (v² - u²) / 2s', `a = ((${fmt(v)})² - (${fmt(u)})²) / 2(${fmt(s)})`, `a = ${fmt(a)} ms⁻²`);
+            }
+            else if (v !== undefined && a !== undefined && t !== undefined) {
+                u = v - a * t;
+                s = v * t - 0.5 * a * t * t;
+                if (targetVar === 'auto' || targetVar === 'u') highlightFormulaCard(1);
+                if (targetVar === 'auto' || targetVar === 's') highlightFormulaCard(4);
+                addStep('u', 'Mencari Initial Velocity (u)', 'v = u + at  ⇒  u = v - at', `u = ${fmt(v)} - (${fmt(a)})(${fmt(t)})`, `u = ${fmt(u)} ms⁻¹`);
+                addStep('s', 'Mencari Displacement (s)', 's = ½(u + v)t', `s = ½(${fmt(u)} + ${fmt(v)})(${fmt(t)})`, `s = ${fmt(s)} m`);
+            }
+            else if (v !== undefined && a !== undefined && s !== undefined) {
+                const u2 = v * v - 2 * a * s;
+                if (u2 < 0) { showToast('Ralat Matematik: u² negatif. Semak nilai input.', true); return; }
+                u = Math.sqrt(u2);
+                t = a !== 0 ? (v - u) / a : (v !== 0 ? s / v : 0);
+                if (targetVar === 'auto' || targetVar === 'u') highlightFormulaCard(2);
+                if (targetVar === 'auto' || targetVar === 't') highlightFormulaCard(1);
+                addStep('u', 'Mencari Initial Velocity (u)', 'v² = u² + 2as  ⇒  u² = v² - 2as', `u² = (${fmt(v)})² - 2(${fmt(a)})(${fmt(s)}) = ${fmt(u2)}\nu = √${fmt(u2)}`, `u = ${fmt(u)} ms⁻¹`);
+                addStep('t', 'Mencari Time Taken (t)', 't = (v - u) / a', `t = (${fmt(v)} - ${fmt(u)}) / ${fmt(a)}`, `t = ${fmt(t)} s`);
+            }
+            else if (u !== undefined && t !== undefined && s !== undefined) {
+                if (t === 0) { showToast('Masa (t) tidak boleh sifar!', true); return; }
+                a = (2 * (s - u * t)) / (t * t);
+                v = (2 * s) / t - u;
+                if (targetVar === 'auto' || targetVar === 'a') highlightFormulaCard(3);
+                if (targetVar === 'auto' || targetVar === 'v') highlightFormulaCard(4);
+                addStep('a', 'Mencari Acceleration (a)', 's = ut + ½at²  ⇒  a = 2(s - ut) / t²', `a = 2(${fmt(s)} - (${fmt(u)})(${fmt(t)})) / (${fmt(t)})²`, `a = ${fmt(a)} ms⁻²`);
+                addStep('v', 'Mencari Final Velocity (v)', 's = ½(u + v)t  ⇒  v = (2s / t) - u', `v = (2(${fmt(s)}) / ${fmt(t)}) - ${fmt(u)}`, `v = ${fmt(v)} ms⁻¹`);
+            }
+            else if (v !== undefined && t !== undefined && s !== undefined) {
+                if (t === 0) { showToast('Masa (t) tidak boleh sifar!', true); return; }
+                u = (2 * s) / t - v;
+                a = (v - u) / t;
+                if (targetVar === 'auto' || targetVar === 'u') highlightFormulaCard(4);
+                if (targetVar === 'auto' || targetVar === 'a') highlightFormulaCard(1);
+                addStep('u', 'Mencari Initial Velocity (u)', 's = ½(u + v)t  ⇒  u = (2s / t) - v', `u = (2(${fmt(s)}) / ${fmt(t)}) - ${fmt(v)}`, `u = ${fmt(u)} ms⁻¹`);
+                addStep('a', 'Mencari Acceleration (a)', 'a = (v - u) / t', `a = (${fmt(v)} - ${fmt(u)}) / ${fmt(t)}`, `a = ${fmt(a)} ms⁻²`);
+            }
+            else if (a !== undefined && t !== undefined && s !== undefined) {
+                if (t === 0) { showToast('Masa (t) tidak boleh sifar!', true); return; }
+                u = (s - 0.5 * a * t * t) / t;
+                v = u + a * t;
+                if (targetVar === 'auto' || targetVar === 'u') highlightFormulaCard(3);
+                if (targetVar === 'auto' || targetVar === 'v') highlightFormulaCard(1);
+                addStep('u', 'Mencari Initial Velocity (u)', 's = ut + ½at²  ⇒  u = (s - ½at²) / t', `u = (${fmt(s)} - ½(${fmt(a)})(${fmt(t)})²) / ${fmt(t)}`, `u = ${fmt(u)} ms⁻¹`);
+                addStep('v', 'Mencari Final Velocity (v)', 'v = u + at', `v = ${fmt(u)} + (${fmt(a)})(${fmt(t)})`, `v = ${fmt(v)} ms⁻¹`);
+            }
+
+            // Bina Paparan HTML
+            let html = '';
+            html += `<div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                <div class="text-xs font-bold uppercase text-slate-500 mb-1">1. Data Diberi (Dalam Unit SI):</div>
+                <div class="math-font text-xs sm:text-sm text-slate-800 flex flex-wrap gap-x-5 gap-y-1">
+                    ${known.u !== undefined ? `<span><strong>u</strong> = ${fmt(known.u)} ms⁻¹</span>` : ''}
+                    ${known.v !== undefined ? `<span><strong>v</strong> = ${fmt(known.v)} ms⁻¹</span>` : ''}
+                    ${known.a !== undefined ? `<span><strong>a</strong> = ${fmt(known.a)} ms⁻²</span>` : ''}
+                    ${known.t !== undefined ? `<span><strong>t</strong> = ${fmt(known.t)} s</span>` : ''}
+                    ${known.s !== undefined ? `<span><strong>s</strong> = ${fmt(known.s)} m</span>` : ''}
+                </div>
+                ${conversionNotes.length > 0 ? `<div class="mt-2 text-xs text-amber-700 bg-amber-50 px-2.5 py-1.5 rounded-lg border border-amber-200"><i class="fa-solid fa-arrows-rotate mr-1"></i> Penukaran Unit: ${conversionNotes.join(' | ')}</div>` : ''}
+            </div>`;
+
+            steps.forEach((st, idx) => {
+                const stepLabel = steps.length > 1 ? `Langkah ${idx + 1}: ${st.title}` : st.title;
+                html += `<div class="bg-blue-50/40 p-4 rounded-xl border border-blue-100">
+                    <div class="text-xs font-bold uppercase text-blue-800 mb-1.5">${stepLabel}</div>
+                    <div class="math-font text-sm font-semibold text-slate-800 bg-white px-3 py-2 rounded-lg border border-slate-200 mb-2">${st.formula}</div>
+                    <div class="math-font text-xs sm:text-sm text-slate-600 whitespace-pre-line pl-1 mb-2">${st.sub}</div>
+                    <div class="math-font text-base font-extrabold text-emerald-700 bg-emerald-50 inline-block px-3 py-1 rounded-lg border border-emerald-200">${st.ans}</div>
+                </div>`;
+            });
+
+            document.getElementById('kin-solution-box').innerHTML = html;
+            document.getElementById('btn-copy-sol').classList.remove('hidden');
+            showToast('Pengiraan kinematik selesai!');
+        }
+
+        function copySolution() {
+            copyTextFrom('kin-solution-box');
+        }
+
+        // --- 5. TAB 3: VELOCITY-TIME GRAPH (AREA UNDER GRAPH) ---
+        let graphPoints = [
+            { t: 0, v: 30 },
+            { t: 10, v: 70 },
+            { t: 25, v: 70 },
+            { t: 34, v: 0 }
+        ];
+
+        function renderGraphInputs() {
+            const tbody = document.getElementById('graph-points-tbody');
+            tbody.innerHTML = '';
+            const labels = 'OABCDEFGHIJKLMN';
+
+            graphPoints.forEach((pt, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2 px-2 font-bold text-slate-700">${labels[idx] || 'P' + idx}</td>
+                    <td class="py-2 px-2">
+                        <input type="number" step="any" value="${pt.t}" onchange="updateGraphPoint(${idx}, 't', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </td>
+                    <td class="py-2 px-2">
+                        <input type="number" step="any" value="${pt.v}" onchange="updateGraphPoint(${idx}, 'v', this.value)" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </td>
+                    <td class="py-2 px-2 text-center">
+                        ${graphPoints.length > 2 ? `<button onclick="removeGraphPoint(${idx})" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash-can"></i></button>` : '<span class="text-slate-300">-</span>'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateGraphPoint(idx, key, val) {
+            graphPoints[idx][key] = parseFloat(val) || 0;
+        }
+
+        function addGraphPoint() {
+            const last = graphPoints[graphPoints.length - 1];
+            graphPoints.push({ t: last.t + 5, v: 0 });
+            renderGraphInputs();
+            calculateGraph();
+        }
+
+        function removeGraphPoint(idx) {
+            if (graphPoints.length <= 2) return;
+            graphPoints.splice(idx, 1);
+            renderGraphInputs();
+            calculateGraph();
+        }
+
+        function loadGraphPreset() {
+            const p = document.getElementById('graph-preset').value;
+            if (p === 'ex2') {
+                graphPoints = [{ t: 0, v: 30 }, { t: 10, v: 70 }, { t: 25, v: 70 }, { t: 34, v: 0 }];
+            } else if (p === 'ex4') {
+                graphPoints = [{ t: 0, v: 0 }, { t: 20, v: 30 }, { t: 50, v: 55 }, { t: 60, v: 0 }];
+            } else if (p === 'ex1') {
+                graphPoints = [{ t: 0, v: 0 }, { t: 4, v: 2 }, { t: 7, v: 2 }, { t: 9, v: 3.5 }, { t: 15, v: 0 }];
+            } else if (p === 'neg') {
+                graphPoints = [{ t: 0, v: 0 }, { t: 3, v: 6 }, { t: 5, v: 6 }, { t: 8, v: 0 }, { t: 10, v: -4 }];
+            }
+            renderGraphInputs();
+            calculateGraph();
+        }
+
+        function calculateGraph() {
+            // Susun mengikut masa menaik
+            graphPoints.sort((a, b) => a.t - b.t);
+            renderGraphInputs();
+
+            let totalAreaP = 0; // Positif (Arah hadapan)
+            let totalAreaQ = 0; // Negatif (Arah bertentangan)
+            let segmentsHtml = '';
+            const labels = 'OABCDEFGHIJKLMN';
+
+            for (let i = 0; i < graphPoints.length - 1; i++) {
+                const p1 = graphPoints[i];
+                const p2 = graphPoints[i + 1];
+                const dt = p2.t - p1.t;
+                if (dt <= 0) continue;
+
+                const segName = `${labels[i] || 'P' + i} → ${labels[i + 1] || 'P' + (i + 1)}`;
+                const acc = (p2.v - p1.v) / dt;
+                let motionDesc = acc > 0 ? 'Uniform Acceleration' : (acc < 0 ? 'Uniform Deceleration' : 'Uniform Velocity');
+
+                // Kes 1: Melintas paksi-x (v1 dan v2 berlainan tanda)
+                if ((p1.v > 0 && p2.v < 0) || (p1.v < 0 && p2.v > 0)) {
+                    const tCross = p1.t + (Math.abs(p1.v) / (Math.abs(p1.v) + Math.abs(p2.v))) * dt;
+                    const dt1 = tCross - p1.t;
+                    const dt2 = p2.t - tCross;
+                    const area1 = 0.5 * Math.abs(p1.v) * dt1;
+                    const area2 = 0.5 * Math.abs(p2.v) * dt2;
+
+                    if (p1.v > 0) { totalAreaP += area1; totalAreaQ += area2; }
+                    else { totalAreaQ += area1; totalAreaP += area2; }
+
+                    segmentsHtml += `
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="flex justify-between font-bold text-slate-800">
+                                <span>Fasa ${i + 1} (${segName}: t = ${p1.t}s hingga ${p2.t}s)</span>
+                                <span class="text-xs font-medium text-blue-700">a = ${fmt(acc)} ms⁻²</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mb-1">Melintas v = 0 pada t = ${fmt(tCross)} s (2 Segitiga)</div>
+                            <div class="math-font text-xs text-slate-700">Area 1 = ½ × ${fmt(dt1)} × ${fmt(Math.abs(p1.v))} = ${fmt(area1)} m</div>
+                            <div class="math-font text-xs text-slate-700">Area 2 = ½ × ${fmt(dt2)} × ${fmt(Math.abs(p2.v))} = ${fmt(area2)} m</div>
+                        </div>`;
+                } else {
+                    // Kes 2: Berada pada sebelah paksi yang sama (Segitiga, Segi Empat Tepat, atau Trapezium)
+                    const v1Abs = Math.abs(p1.v);
+                    const v2Abs = Math.abs(p2.v);
+                    const isPos = (p1.v >= 0 && p2.v >= 0);
+                    let shapeName = '', formulaStr = '', area = 0;
+
+                    if (v1Abs === 0 || v2Abs === 0) {
+                        shapeName = 'Segitiga (Triangle)';
+                        const h = Math.max(v1Abs, v2Abs);
+                        area = 0.5 * dt * h;
+                        formulaStr = `½ × tapak × tinggi = ½ × ${fmt(dt)} × ${fmt(h)} = <strong>${fmt(area)} m</strong>`;
+                    } else if (v1Abs === v2Abs) {
+                        shapeName = 'Segi Empat Tepat (Rectangle)';
+                        area = dt * v1Abs;
+                        formulaStr = `lebar × tinggi = ${fmt(dt)} × ${fmt(v1Abs)} = <strong>${fmt(area)} m</strong>`;
+                    } else {
+                        shapeName = 'Trapezium';
+                        area = 0.5 * (v1Abs + v2Abs) * dt;
+                        formulaStr = `½(a + b) × t = ½(${fmt(v1Abs)} + ${fmt(v2Abs)}) × ${fmt(dt)} = <strong>${fmt(area)} m</strong>`;
+                    }
+
+                    if (isPos) totalAreaP += area;
+                    else totalAreaQ += area;
+
+                    segmentsHtml += `
+                        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
+                            <div class="flex flex-wrap justify-between items-center gap-1 font-bold text-slate-800">
+                                <span>Fasa ${i + 1} (${segName}: t = ${p1.t}s hingga ${p2.t}s)</span>
+                                <span class="text-xs font-medium px-2 py-0.5 rounded ${isPos ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${motionDesc} (a = ${fmt(acc)} ms⁻²)</span>
+                            </div>
+                            <div class="text-xs text-slate-500 mt-0.5">Bentuk Luas: ${shapeName}</div>
+                            <div class="math-font text-xs text-slate-700 mt-1">Area = ${formulaStr}</div>
+                        </div>`;
+                }
+            }
+
+            const totalDistance = totalAreaP + totalAreaQ;
+            const totalDisplacement = totalAreaP - totalAreaQ;
+            const totalTime = graphPoints[graphPoints.length - 1].t - graphPoints[0].t;
+            const avgSpeed = totalTime > 0 ? totalDistance / totalTime : 0;
+
+            let summaryHtml = segmentsHtml + `
+                <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 space-y-2 mt-3">
+                    <div class="text-xs font-bold uppercase text-emerald-900">Jumlah Keseluruhan (Halaman 64 Modul):</div>
+                    ${totalAreaQ > 0 ? `
+                        <div class="math-font text-xs text-slate-700">Area P (Positif) = ${fmt(totalAreaP)} m | Area Q (Negatif) = ${fmt(totalAreaQ)} m</div>
+                        <div class="math-font text-sm font-extrabold text-emerald-800">Total Distance = Area P + Area Q = ${fmt(totalAreaP)} + ${fmt(totalAreaQ)} = ${fmt(totalDistance)} m</div>
+                        <div class="math-font text-sm font-extrabold text-blue-800">Total Displacement = Area P - Area Q = ${fmt(totalAreaP)} - ${fmt(totalAreaQ)} = ${fmt(totalDisplacement)} m</div>
+                    ` : `
+                        <div class="math-font text-base font-extrabold text-emerald-800">Total Distance (Area Under Graph) = ${fmt(totalDistance)} m</div>
+                        <div class="math-font text-xs text-slate-600">Average Speed = Total Distance / Total Time = ${fmt(totalDistance)} / ${fmt(totalTime)} = <strong>${fmt(avgSpeed)} ms⁻¹</strong></div>
+                    `}
+                </div>
+            `;
+
+            document.getElementById('graph-solution-content').innerHTML = summaryHtml;
+            drawVTCanvas();
+        }
+
+        function drawVTCanvas() {
+            const canvas = document.getElementById('vt-canvas');
+            if (!canvas) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+
+            const W = rect.width;
+            const H = rect.height;
+            const padL = 48, padR = 24, padT = 20, padB = 34;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            ctx.clearRect(0, 0, W, H);
+
+            const minT = Math.min(0, ...graphPoints.map(p => p.t));
+            const maxT = Math.max(10, ...graphPoints.map(p => p.t));
+            const minV = Math.min(0, ...graphPoints.map(p => p.v));
+            const maxV = Math.max(5, ...graphPoints.map(p => p.v));
+
+            const rangeT = (maxT - minT) || 1;
+            const rangeV = (maxV - minV) || 1;
+
+            const toX = t => padL + ((t - minT) / rangeT) * plotW;
+            const toY = v => padT + plotH - ((v - minV) / rangeV) * plotH;
+            const zeroY = toY(0);
+
+            // Grid halus
+            ctx.strokeStyle = '#e2e8f0';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT); ctx.lineTo(padL, padT + plotH);
+            ctx.moveTo(padL, zeroY); ctx.lineTo(padL + plotW, zeroY);
+            ctx.stroke();
+
+            // Lorekan Area di Bawah Graf
+            for (let i = 0; i < graphPoints.length - 1; i++) {
+                const p1 = graphPoints[i];
+                const p2 = graphPoints[i + 1];
+                const x1 = toX(p1.t), y1 = toY(p1.v);
+                const x2 = toX(p2.t), y2 = toY(p2.v);
+
+                if ((p1.v > 0 && p2.v < 0) || (p1.v < 0 && p2.v > 0)) {
+                    const tCross = p1.t + (Math.abs(p1.v) / (Math.abs(p1.v) + Math.abs(p2.v))) * (p2.t - p1.t);
+                    const xCross = toX(tCross);
+
+                    ctx.fillStyle = p1.v > 0 ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)';
+                    ctx.beginPath();
+                    ctx.moveTo(x1, zeroY); ctx.lineTo(x1, y1); ctx.lineTo(xCross, zeroY);
+                    ctx.closePath(); ctx.fill();
+
+                    ctx.fillStyle = p2.v > 0 ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)';
+                    ctx.beginPath();
+                    ctx.moveTo(xCross, zeroY); ctx.lineTo(x2, y2); ctx.lineTo(x2, zeroY);
+                    ctx.closePath(); ctx.fill();
+                } else {
+                    const isPos = (p1.v >= 0 && p2.v >= 0);
+                    ctx.fillStyle = isPos ? 'rgba(16, 185, 129, 0.22)' : 'rgba(244, 63, 94, 0.22)';
+                    ctx.beginPath();
+                    ctx.moveTo(x1, zeroY);
+                    ctx.lineTo(x1, y1);
+                    ctx.lineTo(x2, y2);
+                    ctx.lineTo(x2, zeroY);
+                    ctx.closePath();
+                    ctx.fill();
+                }
+
+                // Garis putus-putus menegak pada titik masa
+                ctx.save();
+                ctx.setLineDash([4, 4]);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.beginPath();
+                ctx.moveTo(x2, y2); ctx.lineTo(x2, zeroY);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Garis Graf Utama
+            ctx.strokeStyle = '#059669';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            graphPoints.forEach((pt, idx) => {
+                const x = toX(pt.t), y = toY(pt.v);
+                if (idx === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            });
+            ctx.stroke();
+
+            // Paksi Utama
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT - 5); ctx.lineTo(padL, padT + plotH + 5);
+            ctx.moveTo(padL - 5, zeroY); ctx.lineTo(padL + plotW + 5, zeroY);
+            ctx.stroke();
+
+            // Label Paksi
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 11px Inter, sans-serif';
+            ctx.fillText('v (ms⁻¹)', 6, padT - 6);
+            ctx.fillText('t (s)', padL + plotW - 15, zeroY + 24);
+
+            // Titik & Label Koordinat
+            const labels = 'OABCDEFGHIJKLMN';
+            graphPoints.forEach((pt, idx) => {
+                const x = toX(pt.t), y = toY(pt.v);
+                ctx.fillStyle = '#047857';
+                ctx.beginPath();
+                ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '600 10px JetBrains Mono, monospace';
+                ctx.fillText(`${labels[idx] || ''}(${pt.t}, ${pt.v})`, x + 5, pt.v >= 0 ? y - 7 : y + 14);
+            });
+        }
+
+        // --- 6. LOGIK PENYELESAI PARAMETER GRAF TERBUKA (OPEN GRAPH SOLVER) ---
+        let openGraphSegs = [
+            { u: '22', v: '10', dt: '', a: '' }
+        ];
+
+        function renderOpenGraphTable() {
+            const tbody = document.getElementById('open-g-tbody');
+            tbody.innerHTML = '';
+            openGraphSegs.forEach((seg, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td class="py-2 px-2.5 font-bold text-slate-700">Fasa ${idx + 1}</td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="any" value="${seg.u}" placeholder="u" oninput="openGraphSegs[${idx}].u=this.value" class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs"></td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="any" value="${seg.v}" placeholder="v" oninput="openGraphSegs[${idx}].v=this.value" class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs"></td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="any" value="${seg.dt}" placeholder="Δt" oninput="openGraphSegs[${idx}].dt=this.value" class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs"></td>
+                    <td class="py-1.5 px-1.5"><input type="number" step="any" value="${seg.a}" placeholder="a" oninput="openGraphSegs[${idx}].a=this.value" class="w-full px-2 py-1.5 rounded border border-slate-300 text-xs"></td>
+                    <td class="py-1.5 px-1.5 text-center">
+                        ${openGraphSegs.length > 1 ? `<button type="button" onclick="removeOpenGraphSeg(${idx})" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-solid fa-trash-can"></i></button>` : '-'}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function addOpenGraphSeg() {
+            const last = openGraphSegs[openGraphSegs.length - 1];
+            openGraphSegs.push({ u: last.v || '', v: '', dt: '', a: '' });
+            renderOpenGraphTable();
+        }
+
+        function removeOpenGraphSeg(idx) {
+            if (openGraphSegs.length <= 1) return;
+            openGraphSegs.splice(idx, 1);
+            renderOpenGraphTable();
+        }
+
+        function resetOpenGraph() {
+            document.getElementById('open-g-total-s').value = '';
+            document.getElementById('open-g-preset').value = '';
+            openGraphSegs = [{ u: '', v: '', dt: '', a: '' }];
+            renderOpenGraphTable();
+            document.getElementById('gparam-result').innerHTML = `
+                <div class="text-center py-8 text-slate-400 text-xs">
+                    Isi nilai yang diketahui pada jadual fasa dan biarkan <strong>1 kotak kosong</strong> (cth: kosongkan <span class="math-font">v</span> atau <span class="math-font">Δt</span>) untuk dikira.
+                </div>`;
+        }
+
+        function loadOpenGraphPreset() {
+            const p = document.getElementById('open-g-preset').value;
+            if (p === 'se1') {
+                document.getElementById('open-g-total-s').value = '';
+                openGraphSegs = [{ u: '0', v: '', dt: '5', a: '2.7' }];
+            } else if (p === 'se2') {
+                document.getElementById('open-g-total-s').value = '100';
+                openGraphSegs = [{ u: '22', v: '10', dt: '', a: '' }];
+            } else if (p === 'ex22_7') {
+                document.getElementById('open-g-total-s').value = '3625';
+                openGraphSegs = [
+                    { u: '0', v: '', dt: '10', a: '' },
+                    { u: '', v: '', dt: '60', a: '0' },
+                    { u: '', v: '0', dt: '15', a: '' }
+                ];
+            }
+            renderOpenGraphTable();
+            if (p) solveOpenGraph();
+        }
+
+        function solveOpenGraph() {
+            const rawTotalS = document.getElementById('open-g-total-s').value;
+            const totalS = rawTotalS !== '' ? parseFloat(rawTotalS) : null;
+            const resBox = document.getElementById('gparam-result');
+
+            let segs = openGraphSegs.map(s => ({
+                u: s.u !== '' ? parseFloat(s.u) : null,
+                v: s.v !== '' ? parseFloat(s.v) : null,
+                dt: s.dt !== '' ? parseFloat(s.dt) : null,
+                a: s.a !== '' ? parseFloat(s.a) : null
+            }));
+
+            let stepsHtml = '';
+            let solvedAny = false;
+
+            // Langkah 1: Selesaikan mana-mana fasa yang ada 3 daripada 4 pembolehubah (u, v, dt, a) menggunakan a = (v - u) / dt
+            segs.forEach((seg, idx) => {
+                let knownCount = [seg.u, seg.v, seg.dt, seg.a].filter(x => x !== null).length;
+                if (knownCount === 3) {
+                    solvedAny = true;
+                    if (seg.v === null) {
+                        seg.v = seg.u + seg.a * seg.dt;
+                        stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                            <div class="font-bold text-slate-800 text-xs">Fasa ${idx + 1}: Mencari Halaju Akhir (<span class="math-font">v</span>)</div>
+                            <div class="text-xs text-slate-600 mt-1">Rumus Kecerunan: <span class="font-mono">a = (v - u) / Δt</span></div>
+                            <div class="text-xs text-slate-600">Gantian: ${fmt(seg.a)} = (v - ${fmt(seg.u)}) / ${fmt(seg.dt)}</div>
+                            <div class="text-sm font-bold text-indigo-700 mt-1">v = ${fmt(seg.v)} ms⁻¹</div>
+                        </div>`;
+                        if (segs[idx + 1] && segs[idx + 1].u === null) segs[idx + 1].u = seg.v;
+                    } else if (seg.u === null) {
+                        seg.u = seg.v - seg.a * seg.dt;
+                        stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                            <div class="font-bold text-slate-800 text-xs">Fasa ${idx + 1}: Mencari Halaju Awal (<span class="math-font">u</span>)</div>
+                            <div class="text-xs text-slate-600 mt-1">Gantian: ${fmt(seg.a)} = (${fmt(seg.v)} - u) / ${fmt(seg.dt)}</div>
+                            <div class="text-sm font-bold text-indigo-700 mt-1">u = ${fmt(seg.u)} ms⁻¹</div>
+                        </div>`;
+                    } else if (seg.dt === null && seg.a !== 0) {
+                        seg.dt = (seg.v - seg.u) / seg.a;
+                        stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                            <div class="font-bold text-slate-800 text-xs">Fasa ${idx + 1}: Mencari Tempoh Masa (<span class="math-font">Δt</span>)</div>
+                            <div class="text-xs text-slate-600 mt-1">Gantian: Δt = (${fmt(seg.v)} - ${fmt(seg.u)}) / ${fmt(seg.a)}</div>
+                            <div class="text-sm font-bold text-indigo-700 mt-1">Δt = ${fmt(seg.dt)} s</div>
+                        </div>`;
+                    } else if (seg.a === null && seg.dt !== 0) {
+                        seg.a = (seg.v - seg.u) / seg.dt;
+                        stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                            <div class="font-bold text-slate-800 text-xs">Fasa ${idx + 1}: Mencari Pecutan (<span class="math-font">a</span>)</div>
+                            <div class="text-xs text-slate-600 mt-1">Gantian: a = (${fmt(seg.v)} - ${fmt(seg.u)}) / ${fmt(seg.dt)}</div>
+                            <div class="text-sm font-bold text-indigo-700 mt-1">a = ${fmt(seg.a)} ms⁻²</div>
+                        </div>`;
+                    }
+                }
+            });
+
+            // Langkah 2: Jika Total Distance (s) diberi, selesaikan pembolehubah yang hilang daripada persamaan Area Under Graph
+            if (totalS !== null) {
+                if (segs.length === 1 && segs[0].dt === null && segs[0].u !== null && segs[0].v !== null) {
+                    let s0 = segs[0];
+                    if (s0.u + s0.v === 0) {
+                        showToast('Jumlah halaju (u + v) tidak boleh sifar!', true);
+                        return;
+                    }
+                    s0.dt = (2 * totalS) / (s0.u + s0.v);
+                    let dec = (s0.v - s0.u) / s0.dt;
+                    solvedAny = true;
+                    stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                        <div class="font-bold text-slate-800 text-xs">Mencari Tempoh Masa (<span class="math-font">Δt</span>) daripada Area Under Graph</div>
+                        <div class="text-xs text-slate-600 mt-1 font-mono">Total Distance (s) = ½ × (u + v) × Δt</div>
+                        <div class="text-xs text-slate-600">Gantian: ${fmt(totalS)} = ½ × (${fmt(s0.u)} + ${fmt(s0.v)}) × Δt</div>
+                        <div class="text-xs text-slate-600">Δt = ${fmt(2 * totalS)} / ${fmt(s0.u + s0.v)}</div>
+                        <div class="text-sm font-bold text-indigo-700 mt-1">Δt = ${fmt(s0.dt)} s <span class="text-xs font-normal text-slate-500">(Pecutan, a = ${fmt(dec)} ms⁻²)</span></div>
+                    </div>`;
+                } else {
+                    let knownArea = 0;
+                    let coeffV = 0;
+                    let validCoeff = true;
+
+                    segs.forEach((seg) => {
+                        if (seg.dt === null) { validCoeff = false; return; }
+                        if (seg.u !== null && seg.v !== null) {
+                            knownArea += 0.5 * (seg.u + seg.v) * seg.dt;
+                        } else if (seg.u !== null && seg.v === null) {
+                            knownArea += 0.5 * seg.u * seg.dt;
+                            coeffV += 0.5 * seg.dt;
+                        } else if (seg.u === null && seg.v !== null) {
+                            knownArea += 0.5 * seg.v * seg.dt;
+                            coeffV += 0.5 * seg.dt;
+                        } else if (seg.u === null && seg.v === null) {
+                            coeffV += seg.dt;
+                        }
+                    });
+
+                    if (validCoeff && coeffV > 0) {
+                        let unknownV = (totalS - knownArea) / coeffV;
+                        solvedAny = true;
+                        stepsHtml += `<div class="p-3 bg-white rounded-lg border border-indigo-100">
+                            <div class="font-bold text-slate-800 text-xs">Mencari Halaju Tidak Diketahui (<span class="math-font">v</span>) daripada Jumlah Luas</div>
+                            <div class="text-xs text-slate-600 mt-1 font-mono">Total Distance (s) = Jumlah Luas di Bawah Graf</div>
+                            <div class="text-xs text-slate-600">Persamaan Luas: ${fmt(totalS)} = ${knownArea > 0 ? fmt(knownArea) + ' + ' : ''}${fmt(coeffV)}v</div>
+                            <div class="text-xs text-slate-600">v = (${fmt(totalS)} - ${fmt(knownArea)}) / ${fmt(coeffV)}</div>
+                            <div class="text-sm font-bold text-indigo-700 mt-1">v = ${fmt(unknownV)} ms⁻¹</div>
+                        </div>`;
+                    }
+                }
+            }
+
+            if (!solvedAny) {
+                showToast('Maklumat tidak mencukupi atau terlalu banyak kotak kosong. Pastikan hanya 1 pembolehubah dicari!', true);
+                return;
+            }
+
+            resBox.innerHTML = stepsHtml;
+            showToast('Parameter graf berjaya dikira!');
+        }
+
+        window.addEventListener('resize', () => {
+            if (!document.getElementById('sec-graph').classList.contains('hidden')) {
+                drawVTCanvas();
+            }
+        });
+
+        window.onload = function () {
+            renderGraphInputs();
+            calculateGraph();
+            renderOpenGraphTable();
+        };
+    </script>
+</body>
+</html>
