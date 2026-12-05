@@ -70,7 +70,7 @@
     <div id="formula-sheet" class="hidden bg-indigo-950 text-white border-b border-indigo-800">
         <div class="max-w-6xl mx-auto px-4 py-5">
             <div class="flex items-center justify-between mb-3">
-                <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">Senarai Rumus Utama (Halaman 48 – 64 Modul)</h2>
+                <h2 class="text-sm font-bold uppercase tracking-wider text-indigo-300">Senarai Rumus Utama</h2>
                 <button onclick="toggleFormulaSheet()" class="text-indigo-300 hover:text-white text-sm"><i class="fa-solid fa-xmark"></i> Tutup</button>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs sm:text-sm">
@@ -109,9 +109,9 @@
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                             <div>
                                 <h2 class="text-lg font-bold text-slate-800">Speed & Velocity</h2>
-                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-blue-700">v = s / t</span> (Halaman 48–52)</p>
+                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-blue-700">v = s / t</span> </p>
                             </div>
-                            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-lg">SI: ms⁻¹</span>
+                            <span class="bg-blue-50 text-blue-700 text-xs font-bold px-2.5 py-1 rounded-lg">Unit SI: ms⁻¹</span>
                         </div>
 
                         <div class="mb-4">
@@ -184,9 +184,9 @@
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                             <div>
                                 <h2 class="text-lg font-bold text-slate-800">Acceleration & Deceleration</h2>
-                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-amber-700">a = (v - u) / t</span> (Halaman 53–56)</p>
+                                <p class="text-xs text-slate-500">Rumus: <span class="math-font font-semibold text-amber-700">a = (v - u) / t</span> </p>
                             </div>
-                            <span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">SI: ms⁻²</span>
+                            <span class="bg-amber-50 text-amber-800 text-xs font-bold px-2.5 py-1 rounded-lg">Unit SI: ms⁻²</span>
                         </div>
 
                         <div class="mb-4">
@@ -297,7 +297,7 @@
 
                     <!-- Preset Contoh Soalan Modul -->
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Pantas dari Modul (Hlm. 57–61):</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Pantas dari Modul:</label>
                         <select id="kin-preset" onchange="loadKinematicPreset()" class="w-full bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-500 focus:outline-none">
                             <option value="">-- Pilih Contoh Soalan Modul --</option>
                             <option value="ex1">Example 1 (Hlm. 57): Cyclist pecut (u=4.1, a=0.65, s=13)</option>
@@ -403,7 +403,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <!-- Kad 4 Rumus Kinematik (Highlight mana yang dipilih) -->
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
-                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Pemilihan Persamaan Kinematik (Modul Hlm. 57)</h3>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Pemilihan Persamaan Kinematik</h3>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="formula-cards">
                             <div id="fcard-1" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 transition-all">
                                 <div class="flex justify-between items-center">
@@ -470,7 +470,7 @@
 
                     <!-- Preset Contoh Graf dari Modul -->
                     <div>
-                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Graf dari Modul (Hlm. 64–66):</label>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Contoh Graf dari Modul:</label>
                         <select id="graph-preset" onchange="loadGraphPreset()" class="w-full bg-slate-50 border border-slate-300 text-slate-700 text-sm rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
                             <option value="ex2">Example 2 (Hlm. 65): Kereta 30→70→70→0 ms⁻¹</option>
                             <option value="ex4">Example 4 (Hlm. 66): Kereta A→B→C→D (0→30→55→0)</option>
@@ -511,7 +511,7 @@
                     <!-- Kanvas Graf -->
                     <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                            <h3 class="text-sm font-bold text-slate-800">Visualisasi Graf Velocity-Time (<span class="math-font">v - t</span>)</h3>
+                            <h3 class="text-sm font-bold text-slate-800">Visual Graf Velocity-Time (<span class="math-font">v - t</span>)</h3>
                             <div class="flex items-center gap-3 text-xs">
                                 <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-emerald-500/30 border border-emerald-600 inline-block"></span> Area P (+ve)</span>
                                 <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-sm bg-rose-500/30 border border-rose-600 inline-block"></span> Area Q (-ve)</span>
@@ -526,7 +526,7 @@
                     <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 flex-grow">
                         <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
                             <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                                <i class="fa-solid fa-shapes text-emerald-600"></i> Pengiraan Area Under Graph
+                                <i class="fa-solid fa-shapes text-emerald-600"></i> Pengiraan Luas Di bawah Graf (Area Under Graph)
                             </h3>
                             <button onclick="copyTextFrom('graph-solution-content')" id="btn-copy-graph" class="text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-1.5 rounded-lg font-medium transition">
                                 <i class="fa-regular fa-copy mr-1"></i> Salin
@@ -596,7 +596,7 @@
                                 <i class="fa-solid fa-rotate-left mr-1"></i> Kosongkan
                             </button>
                             <button type="button" onclick="solveOpenGraph()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2 text-xs">
-                                <i class="fa-solid fa-calculator"></i> Kira Parameter Hilang
+                                <i class="fa-solid fa-calculator"></i> Kira Parameter Tiada
                             </button>
                         </div>
                     </div>
